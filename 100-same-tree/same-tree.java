@@ -15,9 +15,9 @@
  */
 class Solution {
     public boolean isSameTree(TreeNode p, TreeNode q) {
-        boolean isSame = false;
-        isSame = isSameTreeHelper(p, q);
-        return isSame;
+        
+        return isSameTreeHelper(p, q);
+        
     }
 
     private boolean isSameTreeHelper(TreeNode p, TreeNode q) {
