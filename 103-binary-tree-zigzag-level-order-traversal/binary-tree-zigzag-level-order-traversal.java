@@ -46,7 +46,7 @@ class Solution {
             if (count % 2 == 0) {
                 ans.add(temp);
             } else {
-                ans.add(new ArrayList<>(temp.reversed()));
+                ans.add(temp.reversed());
             }
         }
         return ans;
