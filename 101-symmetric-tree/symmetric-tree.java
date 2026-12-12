@@ -15,18 +15,19 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-        if(root == null) return true;
-      return isSymmetricHelper(root.left, root.right);
+        return checkSym(root.left, root.right);
     }
 
-    private boolean isSymmetricHelper(TreeNode left, TreeNode right) {
-        if(left == null && right == null) return true;
-        if(right != null && left == null) return false;
-        if(right == null) return false;
+    public boolean checkSym(TreeNode leftChild, TreeNode rightChild){
+        if(leftChild == null && rightChild == null) return true;
+        if(leftChild != null && rightChild == null) return false;
+        if(rightChild != null && leftChild == null) return false;
 
-        if(left.val != right.val) return false;
+        if(rightChild.val != leftChild.val) return false;
 
-        return isSymmetricHelper(left.left, right.right) && isSymmetricHelper(left.right, right.left);
-  }
+        boolean l = checkSym(leftChild.left, rightChild.right);
+        boolean r = checkSym(leftChild.right, rightChild.left);
 
+        return l && r;
+    }
 }
