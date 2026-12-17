@@ -1,32 +1,40 @@
 
 class Solution {
-    public boolean isBalanced(TreeNode root) {
-        if (root == null) {
-            return true;
+    class Pair3 {
+        int height;
+        boolean isTrue;
+
+        public Pair3(int height, boolean isTrue) {
+            this.height = height;
+            this.isTrue = isTrue;
         }
-
-        boolean la = isBalanced(root.left);
-
-        boolean ra = isBalanced(root.right);
-
-        int lh = height(root.left);
-        int rh = height(root.right);
-
-        boolean self = Math.abs(lh - rh) <= 1;
-
-        return self && la && ra;
-
     }
 
-    public int height(TreeNode root) {
-        if (root == null) {
-            return 0;
+    public boolean isBalanced(TreeNode root) {
+        Pair3 ans = isBalancedTree(root);
+        return ans.isTrue;
+    }
+
+    Pair3 isBalancedTree(TreeNode root){
+        if(root == null){
+            return new Pair3(0, true);
         }
 
-        int left = height(root.left);
-        int right = height(root.right);
+        Pair3 lo = isBalancedTree(root.left);
+        Pair3 ro = isBalancedTree(root.right);
 
-        return 1 + Math.max(left, right);
+        int height = 1 + Math.max(lo.height, ro.height);
+
+        boolean self = Math.abs(lo.height - ro.height) <= 1;
+
+        Pair3 ans = new Pair3(height, self && ro.isTrue && lo.isTrue);
+        if(self){
+            return ans;
+        }
+
+        ans.isTrue = false;
+
+        return ans;
     }
 
 }
