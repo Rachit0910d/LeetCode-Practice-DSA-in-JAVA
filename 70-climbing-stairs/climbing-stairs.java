@@ -1,20 +1,14 @@
 class Solution {
     public int climbStairs(int n) {
-        int[] dp = new int[n + 1];
-        Arrays.fill(dp, -1);
-        return climbStairsHelper(0, n, dp);
-    }
+        int[] dp = new int[n + 2];
+        dp[n-1] = 1;
+        dp[n] = 1;
 
-    public int climbStairsHelper(int i, int n, int[] dp) {
-        if (i == n)
-            return 1;
-
-        if(i > n) return 0;
-
-        if (dp[i] != -1) {
-            return dp[i];
+        for(int i = n-2; i >= 0; i--){
+            dp[i] = dp[i+1] + dp[i+2];
         }
-        dp[i] = climbStairsHelper(i+1, n, dp) + climbStairsHelper(i+2, n, dp);
-        return dp[i];
+
+        return dp[0];
     }
+
 }
