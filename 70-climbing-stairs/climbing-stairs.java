@@ -1,14 +1,17 @@
 class Solution {
     public int climbStairs(int n) {
-        int[] dp = new int[n + 2];
-        dp[n-1] = 1;
-        dp[n] = 1;
+        
+        int n1 = 1;
+        int n2 = 1;
 
         for(int i = n-2; i >= 0; i--){
-            dp[i] = dp[i+1] + dp[i+2];
+            int c = n1 + n2;
+
+            n2 = n1;
+            n1 = c;
         }
 
-        return dp[0];
+        return n1;
     }
 
 }
